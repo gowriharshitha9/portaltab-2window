@@ -3,8 +3,8 @@
 A two-window physics sandbox built using **pure Vanilla HTML5, CSS3, and ES6+ JavaScript** with zero physics engines or frontend frameworks. Opened side-by-side in two browser windows, PortalTab maps local viewport coordinates into shared desktop space via the **BroadcastChannel API**, detects adjacent edges, glows along the active portal seam, and transfers a slingshot-launched ball seamlessly across windows while reverting edges to solid walls within ~1.2 seconds if a peer closes.
 
 - **Repository:** https://github.com/gowriharshitha9/portaltab-2window
-- **Live Demo:** [PASTE_YOUR_VERCEL_LINK_HERE]
-- **Screen Recording:** [Watch Demo Video](PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE)
+- **Live Demo:** [https://portaltab-2window.vercel.app/]
+- **Screen Recording:** [Watch Demo Video](https://drive.google.com/file/d/1f2HohMhAv1mTnYuNCOu1zS1eHiC5W4dp/view?usp=sharing)
 
 ---
 
