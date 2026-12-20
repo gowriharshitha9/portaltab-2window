@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortalTab (2-Window Edition) — Cross-Window Physics Handoff</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Full-Viewport Physics Canvas -->
+  <canvas id="physicsCanvas" aria-label="Cross-window physics arena"></canvas>
+
+  <!-- Active Portal Edge Glow Overlays -->
+  <div id="portalGlowLeft" class="portal-edge left" aria-hidden="true"></div>
+  <div id="portalGlowRight" class="portal-edge right" aria-hidden="true"></div>
+  <div id="portalGlowTop" class="portal-edge top" aria-hidden="true"></div>
+  <div id="portalGlowBottom" class="portal-edge bottom" aria-hidden="true"></div>
+
+  <!-- Compact Tactile HUD -->
+  <header class="hud-bar" aria-label="PortalTab Telemetry HUD">
+    <div class="hud-brand">
+      <span class="hud-tag">BROADCASTCHANNEL · DESKTOP COORDS</span>
+      <h1>PortalTab <span class="edition-pill">2-Window</span></h1>
+    </div>
+
+    <div class="hud-telemetry">
+      <div class="metric-chip">
+        <span class="metric-label">WINDOW ID</span>
+        <code id="windowIdDisplay" class="metric-value">----</code>
+      </div>
+
+      <div class="metric-chip">
+        <span class="metric-label">PEER STATUS</span>
+        <span id="peerStatusBadge" class="status-pill searching">Searching for Peer...</span>
+      </div>
+
+      <div class="metric-chip">
+        <span class="metric-label">PORTAL LINK</span>
+        <span id="portalDirectionDisplay" class="metric-value">Closed (Solid Walls)</span>
+      </div>
+
+      <div class="metric-chip">
+        <span class="metric-label">SCREEN POS</span>
+        <code id="screenCoordsDisplay" class="metric-value">0, 0</code>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" id="spawnBallBtn" class="btn btn-primary" title="Spawn or recall the ball into this window">
+        Reset / Spawn Ball
+      </button>
+    </div>
+  </header>
+
+  <!-- Minimalist Helper Toast -->
+  <footer class="instruction-pill" id="helperBanner">
+    Open this URL in a <strong>second browser window</strong> side-by-side · Click &amp; drag anywhere (or on the ball) to slingshot
+  </footer>
+</body>
+</html>

@@ -1,0 +1,269 @@
+/* =========================================================
+   PortalTab (2-Window Edition) — Precision Tactile Arena
+   Zero-Overflow Viewport & Glowing Portal Seam Indicators
+   ========================================================= */
+
+:root {
+  --bg-paper: #faf8f5;
+  --grid-dot: #dcd5c9;
+  --surface-hud: rgba(255, 255, 255, 0.92);
+  --border-hairline: #dfd8cc;
+  --border-strong: #c4bbb0;
+
+  --ink-primary: #1f2328;
+  --ink-secondary: #57606a;
+
+  --pastel-pink: #fad2e1;
+  --pastel-pink-ink: #881b3b;
+  --pastel-lavender: #e2d9f3;
+  --pastel-lavender-ink: #4b367c;
+  --pastel-mint: #d1fae5;
+  --pastel-mint-ink: #155738;
+
+  --portal-active: #10b981;
+  --portal-glow: rgba(16, 185, 129, 0.42);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(var(--grid-dot) 1.15px, transparent 1.15px);
+  background-size: 24px 24px;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#physicsCanvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+}
+
+/* =========================================================
+   Active Portal Seam Glow Indicators
+   ========================================================= */
+
+.portal-edge {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease, top 0.08s linear, height 0.08s linear, left 0.08s linear, width 0.08s linear;
+  z-index: 15;
+}
+
+.portal-edge.active {
+  opacity: 1;
+}
+
+.portal-edge.left {
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 100vh;
+  background: linear-gradient(90deg, var(--portal-active), transparent);
+  box-shadow: 0 0 22px 6px var(--portal-glow);
+}
+
+.portal-edge.right {
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100vh;
+  background: linear-gradient(270deg, var(--portal-active), transparent);
+  box-shadow: 0 0 22px 6px var(--portal-glow);
+}
+
+.portal-edge.top {
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100vw;
+  background: linear-gradient(180deg, var(--portal-active), transparent);
+  box-shadow: 0 0 22px 6px var(--portal-glow);
+}
+
+.portal-edge.bottom {
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  width: 100vw;
+  background: linear-gradient(0deg, var(--portal-active), transparent);
+  box-shadow: 0 0 22px 6px var(--portal-glow);
+}
+
+/* =========================================================
+   Compact HUD Bar
+   ========================================================= */
+
+.hud-bar {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.65rem 1rem;
+  background-color: var(--surface-hud);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(31, 35, 40, 0.06);
+}
+
+.hud-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hud-tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--pastel-lavender-ink);
+  background-color: var(--pastel-lavender);
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.hud-brand h1 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.edition-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--pastel-pink-ink);
+  background-color: var(--pastel-pink);
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+}
+
+.hud-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.metric-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  padding: 0.25rem 0.6rem;
+  background-color: #f4f0e8;
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+}
+
+.metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.05rem 0.4rem;
+  border-radius: 5px;
+}
+
+.status-pill.searching {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-pill.connected {
+  background-color: var(--pastel-mint);
+  color: var(--pastel-mint-ink);
+}
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #32383f;
+}
+
+/* =========================================================
+   Bottom Instruction Pill
+   ========================================================= */
+
+.instruction-pill {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--surface-hud);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  max-width: calc(100vw - 28px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 10px rgba(31, 35, 40, 0.05);
+}
